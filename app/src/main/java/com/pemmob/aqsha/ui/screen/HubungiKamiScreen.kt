@@ -46,7 +46,6 @@ fun HubungiKamiScreen(navController: NavController) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
-        // PERBAIKAN 1: Memanggil SnackbarHost agar notifikasi bisa muncul
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             TopAppBar(
@@ -86,20 +85,19 @@ fun HubungiKamiScreen(navController: NavController) {
                 onValueChange = { emailText = it },
                 label = { Text("Email anda") },
                 leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = "Email") },
-                modifier = Modifier.fillMaxWidth(), // Agar form email memanjang penuh
+                modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.medium
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // PERBAIKAN 2: Menambahkan kotak isian untuk "Pesan"
             OutlinedTextField(
                 value = messageText,
                 onValueChange = { messageText = it },
                 label = { Text("Pesan") },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(120.dp), // Dibuat lebih tinggi agar enak untuk mengetik panjang
+                    .height(120.dp),
                 shape = MaterialTheme.shapes.medium
             )
 
