@@ -4,8 +4,17 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.pemmob.aqsha.ui.screen.DaftarProductScreen
+import com.pemmob.aqsha.ui.screen.DetailProductScreen
+import com.pemmob.aqsha.ui.screen.HubungiKamiScreen
 import com.pemmob.aqsha.ui.theme.JualanTheme
+import com.pemmob.aqsha.ui.viewmodel.ProductViewModel
 
 class HomeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +22,35 @@ class HomeActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             JualanTheme {
-                DaftarProductScreen()
+                val navController = rememberNavController()
+                val productViewModel: ProductViewModel = viewModel()
+
+                NavHost(navController = navController, startDestination = "daftar_produk") {
+                    composable(route = "daftar_produk") {
+                        DaftarProductScreen(
+                            navController = navController,
+                            viewModel = productViewModel
+                        )
+                    }
+
+                    composable(
+                        route = "detail/{productId}",
+                        arguments = listOf(navArgument(name = "productId") {
+                            type = NavType.IntType
+                        })
+                    ) { backStackEntry ->
+                        val productId = backStackEntry.arguments?.getInt("productId") ?: 0
+                        DetailProductScreen(
+                            productId = productId,
+                            navController = navController,
+                            viewModel = productViewModel
+                        )
+                    }
+
+                    composable(route = "hubungi_kami") {
+                        HubungiKamiScreen(navController = navController)
+                    }
+                }
             }
         }
     }
